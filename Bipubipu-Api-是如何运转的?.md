@@ -23,7 +23,7 @@ http://127.0.0.1:2330/project/public/auth/nonce
 
 在本例中, 我们的重写规则如下:
 `/public/.htaccess`
-```
+```apache
 RewriteEngine on
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME} !-f
@@ -34,7 +34,7 @@ RewriteRule ^(.*)$ index.php?r=$1 [QSA,PT,L]
 
 之后, 这个参数(`r=/auth/nonce`)被转发给 FastRoute, FastRoute 把 `/auth/nonce` 映射为对应的服务(`auth.getNonce'`):
 `/config/app.php`
-```
+```php
     'FastRoute' => array(
         'routes' => array(
             ['POST', '/', 'site.index'],
@@ -63,7 +63,7 @@ RewriteRule ^(.*)$ index.php?r=$1 [QSA,PT,L]
 
 我们先看返回的内容, 可以看到返回体有四个部分(其中debug部分在生产环境不会显示), 返回体的定义在 vendor\phalapi\kernal\src\Response.php
 
-```
+```php
 public function getResult()
     {
         $rs = array(
