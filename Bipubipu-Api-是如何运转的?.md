@@ -1,5 +1,3 @@
-# Bipubipu Api 是如何运转的?
-
 ## 路由原理
 
 我们假定你已经把 Bipubipu Api 部署在了本地, 或者使用了其他方式(如 LiveShare)运行的本 Api.
